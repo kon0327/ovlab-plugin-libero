@@ -1,0 +1,7 @@
+include extension.json README.md ORIGIN.md
+recursive-include configs *.yaml *.json
+recursive-include examples *.yaml
+recursive-include docker Dockerfile*
+recursive-include locks *.in *.toml *.txt
+recursive-include runtime *.yaml
+recursive-include src *.py *.json *.md

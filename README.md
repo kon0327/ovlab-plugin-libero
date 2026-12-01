@@ -4,10 +4,7 @@ This project owns OVLAB's LIBERO benchmark and pinned RLDS dataset integration.
 The Python distribution is `ovlab-libero`; its import package is `ovlab_libero`.
 The generic benchmark SDK contains no LIBERO implementation.
 
-The migration's current qualification status is recorded in
-[EXTENSION_ARCHITECTURE.md](../../docs/EXTENSION_ARCHITECTURE.md). The layout and
-contracts below describe the implementation; they do not establish that an
-image build, GPU renderer or complete evaluation has passed qualification.
+See the [OVLAB architecture and qualification log](https://github.com/kon0327/ovlab/blob/feat/external-plugin-projects/docs/EXTENSION_ARCHITECTURE.md).
 
 ## Providers and configuration
 
@@ -18,9 +15,8 @@ image build, GPU renderer or complete evaluation has passed qualification.
 | `plugin:benchmark:libero/libero` | `BenchmarkPlugin` API `"1"` | Benchmark configuration, tasks, capabilities, runtime adapter and deployment requirements. |
 | `plugin:dataset:libero/rlds` | `DatasetProvider` API `"1"` | Resolve, acquire, verify and prepare the pinned training dataset. |
 
-The repository's [common registry](../registry.json) binds the logical project
-`libero` to this directory. A remote registration instead binds the project to
-an immutable Git commit. This integration-project revision is independent of
+OVLAB's common registry binds the logical project `libero` to this repository
+at an immutable Git commit. Local development uses an explicit local registration. This integration-project revision is independent of
 the upstream simulator revision and of the RLDS dataset revision.
 
 Use these project-owned references when composing an experiment:
@@ -105,9 +101,9 @@ and `libero/dataset`. The project source is staged at
 inputs without requiring a benchmark execution:
 
 ```bash
-./ovlab plugin inspect libero
-./ovlab plugin check libero
-./ovlab plugin build libero --dry-run
+ovlab plugin inspect libero
+ovlab plugin check libero
+ovlab plugin build libero --dry-run
 ```
 
 `check` includes supported lightweight control checks; it is not evidence of a
@@ -115,5 +111,26 @@ working renderer, native runtime, dataset acquisition or full evaluation. An
 image/build plan is not an image qualification. The full acceptance path also
 requires clean installed/frozen execution, an actual native LIBERO smoke,
 canonical integrity verification, metric recomputation and report/export
-verification. See [dataset operations](../../DATASETS.md) for explicit resource
+verification. See [dataset operations](https://github.com/kon0327/ovlab/blob/feat/external-plugin-projects/DATASETS.md) for explicit resource
 acquisition and the architecture evidence log for completed gates.
+
+## Standalone registration and packaging
+
+```bash
+ovlab plugin register https://github.com/kon0327/ovlab-plugin-libero.git --commit FULL_40_CHARACTER_COMMIT
+ovlab plugin sync libero
+ovlab plugin check libero
+ovlab plugin build libero
+```
+
+For development, register a local checkout instead. Remote sources and mutable
+local projects remain distinct. The image build receives the generic OVLAB
+context (`code/` SDKs, `deploy/` common helpers) plus manifest-declared sources
+staged under `external/extensions/libero/`; it needs no sibling plugin project.
+The runtime never acquires sources or installs dependencies. Models, metric
+modules and report modules are selected separately by the experiment.
+
+`python -m pip wheel --no-deps --no-build-isolation . -w dist` packages the
+implementation, catalog, manifest, defaults, examples, recipes, runtime config
+and locks. SDK requirements are declared in `pyproject.toml`; native runtime
+requirements are pinned in `locks/` and installed by the Docker recipes.

@@ -13,3 +13,6 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 ovlab_libero = ["task_catalog.json"]
+
+[project.urls]
+Repository = "https://github.com/kon0327/ovlab-plugin-libero"
