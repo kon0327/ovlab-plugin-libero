@@ -134,3 +134,15 @@ modules and report modules are selected separately by the experiment.
 implementation, catalog, manifest, defaults, examples, recipes, runtime config
 and locks. SDK requirements are declared in `pyproject.toml`; native runtime
 requirements are pinned in `locks/` and installed by the Docker recipes.
+
+## Continuous integration
+
+The CPU contract workflow builds and installs this project's wheel in isolation,
+checks its packaged assets and declared SDK controls against OVLAB commit
+`7b12fa1cafd57a8ab35c2af87d3200260e4928c6`, and runs project tests when present.
+It uses pinned CPU dependencies and never loads model weights or native/GPU
+runtimes. Native image and GPU qualification are separate release gates.
+Update the framework pin deliberately when qualifying a new SDK release; the
+[developer workflow](https://github.com/kon0327/ovlab/blob/7b12fa1cafd57a8ab35c2af87d3200260e4928c6/docs/EXTENSION_DEVELOPMENT.md)
+explains the boundaries. A CI-only commit does not automatically update OVLAB's
+production source registry.
