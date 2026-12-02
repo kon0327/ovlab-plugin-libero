@@ -146,3 +146,7 @@ Update the framework pin deliberately when qualifying a new SDK release; the
 [developer workflow](https://github.com/kon0327/ovlab/blob/7b12fa1cafd57a8ab35c2af87d3200260e4928c6/docs/EXTENSION_DEVELOPMENT.md)
 explains the boundaries. A CI-only commit does not automatically update OVLAB's
 production source registry.
+
+The benchmark image includes an empty, readable `/datasets` directory because
+LIBERO checks its configured dataset path on import. Evaluation does not need
+demonstration data there; actual datasets remain managed outside the image.

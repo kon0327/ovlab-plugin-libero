@@ -64,7 +64,10 @@ RUN rm -rf /opt/conda/lib/python3.10/site-packages/networkx \
     && rm /tmp/requirements.txt
 COPY code /opt/ovlab/code
 COPY deploy/config /opt/ovlab/deploy/config
-RUN install -d -o root -g root -m 0755 /etc/ovlab/libero
+# LIBERO checks every configured path at import time, even during evaluation
+# without demonstrations. Keep the placeholder empty and readable by the
+# non-root worker; a real dataset can still be mounted there when required.
+RUN install -d -o root -g root -m 0755 /etc/ovlab/libero /datasets
 COPY --chmod=0444 external/extensions/libero/self/runtime/config.yaml /etc/ovlab/libero/config.yaml
 COPY deploy/docker/install-ovlab-packages.sh /tmp/install-ovlab-packages.sh
 COPY external/extensions/libero/libero /opt/ovlab/external/extensions/libero/libero
